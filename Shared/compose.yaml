@@ -1,0 +1,24 @@
+name: shared
+
+services:
+  mysql:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Required}
+      MYSQL_DATABASE: notification
+      MYSQL_USER: glidery
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Required}
+    ports:
+      - "127.0.0.1:13308:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    networks:
+      - glidery-db
+
+volumes:
+  mysql-data:
+
+networks:
+  glidery-db:
+    name: glidery-db
